@@ -1,0 +1,385 @@
+/* RESET & VARIABLES */
+:root {
+    --bg-color: #121212;
+    --text-primary: #E0E0E0;
+    --text-secondary: #A0A0A0;
+    --accent: #ffffff;
+    --nav-bg: rgba(18, 18, 18, 0.85); /* Glassy effect */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* REUSABLE CLASSES */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 20px;
+}
+
+.section-title {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-left: 3px solid var(--text-primary);
+    padding-left: 15px;
+}
+
+.btn-primary {
+    display: inline-block;
+    padding: 12px 30px;
+    background: var(--text-primary);
+    color: var(--bg-color);
+    font-weight: 600;
+    transition: 0.3s;
+    border: 1px solid var(--text-primary);
+}
+
+.btn-primary:hover {
+    background: transparent;
+    color: var(--text-primary);
+}
+
+/* NAVIGATION */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background: var(--nav-bg);
+    backdrop-filter: blur(10px); /* The cinematic blur */
+    z-index: 1000;
+}
+
+.logo { font-size: 1.5rem; font-weight: 700; letter-spacing: 2px; }
+
+.nav-links { display: flex; gap: 30px; }
+.nav-links a { font-size: 0.9rem; font-weight: 300; transition: color 0.3s; }
+.nav-links a:hover { color: var(--text-secondary); }
+
+.hamburger { display: none; cursor: pointer; }
+.bar { display: block; width: 25px; height: 3px; margin: 5px auto; background-color: var(--text-primary); }
+
+/* HERO SECTION */
+.hero {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.back-video {
+    position: absolute;
+    right: 0; bottom: 0;
+    min-width: 100%; min-height: 100%;
+    z-index: -1;
+    filter: brightness(0.4); /* Darkens video so text pops */
+    object-fit: cover;
+}
+
+.hero-content {
+    text-align: center;
+    z-index: 1;
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-bottom: 30px;
+}
+
+/* ABOUT SECTION */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.about-img img {
+    width: 100%;
+    border-radius: 5px;
+    filter: grayscale(100%); /* Cinematic B&W look */
+    transition: 0.5s;
+}
+
+.about-img img:hover { filter: grayscale(0%); }
+
+.stats { display: flex; gap: 40px; margin-top: 30px; }
+.stats h3 { font-size: 2rem; }
+.stats span { color: var(--text-secondary); font-size: 0.9rem; }
+
+/* FEATURED WORK */
+.work-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.work-card { cursor: pointer; }
+
+.thumbnail {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.thumbnail img {
+    width: 100%;
+    display: block;
+    transition: transform 0.4s;
+}
+
+.work-card:hover .thumbnail img { transform: scale(1.05); }
+
+.overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.4);
+    display: flex; justify-content: center; align-items: center;
+    opacity: 0; transition: 0.3s;
+}
+
+.work-card:hover .overlay { opacity: 1; }
+.overlay i { font-size: 2rem; color: #fff; }
+
+.work-card h3 { font-size: 1.1rem; font-weight: 500; }
+.work-card p { font-size: 0.9rem; color: var(--text-secondary); }
+
+/* PIXEL SECTION */
+.pixel-section {
+    background: #1a1a1a;
+    padding: 80px 0;
+}
+
+.pixel-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.pixel-text blockquote {
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--text-secondary);
+    margin: 20px 0;
+    border-left: 2px solid var(--text-primary);
+    padding-left: 20px;
+}
+
+.phone-frame img {
+    max-width: 250px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+/* SERVICES */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.service-box {
+    background: #1a1a1a;
+    padding: 30px;
+    border: 1px solid #333;
+    transition: 0.3s;
+}
+
+.service-box:hover { border-color: var(--text-primary); }
+.service-box h3 { margin-bottom: 10px; }
+.service-box p { color: var(--text-secondary); font-size: 0.9rem; }
+
+/* FOOTER */
+footer {    
+    text-align: center;
+    padding: 80px 20px;
+    background: #000;
+}
+
+.socials { margin: 30px 0; }
+.socials a { margin: 0 15px; color: var(--text-secondary); }
+.socials a:hover { color: var(--text-primary); }
+.copyright { font-size: 0.8rem; color: #555; }
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+    .hamburger { display: block; }
+    
+    .nav-links {
+        position: fixed;
+        left: -100%; top: 70px;
+        flex-direction: column;
+        background: #121212;
+        width: 100%;
+        text-align: center; 
+        transition: 0.3s;
+    }
+    
+    .nav-links.active { left: 0; }
+    .nav-links li { margin: 20px 0; }
+    
+    .hero-content h1 { font-size: 2.5rem; }
+    .about-grid, .pixel-content { grid-template-columns: 1fr; }
+    .phone-frame img { margin: 0 auto; display: block; }
+}   
+
+/* From Uiverse.io by codebykay101 */ 
+.container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container .glass {
+  position: relative;
+  width: 180px;
+  height: 200px;
+  background: linear-gradient(#fff2, transparent);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 25px 25px rgba(0, 0, 0, 0.25);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.5s;
+  border-radius: 10px;
+  margin: 0 -45px;
+  backdrop-filter: blur(10px);
+  transform: rotate(calc(var(--r) * 1deg));
+}
+
+.container:hover .glass {
+  transform: rotate(0deg);
+  margin: 0 10px;
+}
+
+.container .glass::before {
+  content: attr(data-text);
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+}
+.container .glass svg {
+  font-size: 2.5em;
+  fill: #fff;
+}
+
+/* From Uiverse.io by codebykay101 */ 
+.flipcard-container {
+    position: relative;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    padding-bottom: 5vh;
+}
+
+/* Base card styling */
+.flipcard-container .glass {
+    position: relative;
+    width: 260px;
+    height: 234px;
+    background: linear-gradient(#fff2, transparent);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 25px 25px rgba(0, 0, 0, 0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.4s ease;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    transform: rotate(calc(var(--r) * 1deg));
+    overflow: hidden; /* IMPORTANT so filters don't spill outside */
+}
+
+/* Only hovered card unfolds + zooms */
+.glass:hover {
+    transform: rotate(0deg) scale(1.05);
+    margin: 0 10px;
+    z-index: 3;
+}
+
+/* Label at bottom */
+.flipcard-container .glass::before {
+    content: attr(data-text);
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+}
+
+/* ICONS */
+.flipcard-container .glass svg {
+    font-size: 2.2em;
+    fill: #fff;
+}
+
+/* VIDEO & IMAGE — DEFAULT GRAYSCALE LIKE ABOUT SECTION */
+.flipcard-container .glass video,
+.flipcard-container .glass img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    filter: grayscale(100%);     /* SAME as your About section */
+    transition: 0.5s ease;       /* Smooth fade-in to color */
+}
+
+/* ON HOVER → Reveal color */
+/* DEFAULT: all are grayscale */
+.flipcard-container .glass img,
+.flipcard-container .glass video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    filter: grayscale(100%);
+    transition: 0.5s ease;
+}
+
+/* HOVER ANY CARD → ALL CARDS TURN COLOR */
+.flipcard-container:hover .glass img,
+.flipcard-container:hover .glass video {
+    filter: grayscale(0%);
+}
+
